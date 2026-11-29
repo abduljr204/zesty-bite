@@ -118,6 +118,21 @@ blockquote cite{display:block;margin-top:14px;font-size:14px;font-style:normal;c
 .order a{background:#fff;color:var(--red);min-height:44px;padding:0 16px;font-size:15px}
 footer{background:var(--ink);color:#e9dcd9;padding:28px max(5vw,16px);font-size:14px}
 .fgrid{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.slogan{font-family:Anton,Impact,sans-serif;font-size:clamp(22px,2.6vw,30px);color:var(--mus);margin:14px 0 0;animation:fade .8s .25s both}
+.deal{background:var(--ink);color:#fff;padding:clamp(28px,4vw,48px) max(5vw,16px)}
+.dgrid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.dimg{border-radius:18px;overflow:hidden;aspect-ratio:1;border:5px solid var(--mus);transform:rotate(-3deg)}
+.dimg img{width:100%;height:100%;object-fit:cover}
+.deal .dk{color:var(--mus);font-weight:700;margin:0 0 6px}
+.deal h2{margin-bottom:10px}
+.dp{color:var(--mus);white-space:nowrap}
+.deal p{margin:0 0 18px;color:#f3e7e4;max-width:34em}
+.gnav{display:flex;gap:8px}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(78vw,340px);margin:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--soft)}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.strip figure:hover img{transform:scale(1.06)}
+.strip figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
 /* motion */
 @keyframes rise{from{transform:translateY(60%) rotate(4deg);opacity:0}}
 @keyframes fade{from{transform:translateY(18px);opacity:0}}
@@ -133,6 +148,8 @@ footer{background:var(--ink);color:#e9dcd9;padding:28px max(5vw,16px);font-size:
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.drizzle path{stroke-dashoffset:0}}
 @media (max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
+.dgrid{grid-template-columns:minmax(0,1fr)}
+.dimg{max-width:220px}
 .hgrid,.tgrid,.agrid{grid-template-columns:minmax(0,1fr)}
 .stack{height:min(92vw,420px)}
 .links{display:none}
@@ -146,14 +163,15 @@ footer{background:var(--ink);color:#e9dcd9;padding:28px max(5vw,16px);font-size:
 <body>
 <nav id="nav"><div class="nav">
   <a class="logo" href="#top" aria-label="Zesty Bite home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M11 23c3-9 15-9 18 0" fill="#ffc21a" stroke="#1d1210" stroke-width="2"/><path d="M10 24h20" stroke="#d42a1e" stroke-width="3" stroke-linecap="round"/><path d="M11 27c3 4 15 4 18 0" fill="#e9a35a" stroke="#1d1210" stroke-width="2"/></svg>ZESTY BITE</a>
-  <div class="links"><a href="#menu">Menu</a><a href="#tray">Party trays</a><a href="#about">About</a><a href="#visit">Visit</a></div>
+  <div class="links"><a href="#menu">Menu</a><a href="#photos">Photos</a><a href="#tray">Party trays</a><a href="#about">About</a><a href="#visit">Visit</a></div>
   <a class="btn b-mus" href="tel:+15199779384">Call to order</a>
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap hgrid">
   <div>
     <h1 class="name"><span>ZESTY</span> <span>BITE</span></h1>
-    <p class="lede">Hot subs, loaded chicken plates and party trays, made fresh to order on Wyandotte Street in Walkerville. A family-owned spot for comfort food that hits every time.</p>
+    <p class="slogan">Zesty food. Happy mood.</p>
+    <p class="lede">Hot subs, wings, burgers, chicken plates and party trays, made fresh to order on Wyandotte Street in Walkerville. A family-owned spot for comfort food that hits every time.</p>
     <div class="ctas">
       <a class="btn b-mus" href="#menu">See the menu</a>
       <a class="btn b-line" href="tel:+15199779384">(519) 977-9384</a>
@@ -161,19 +179,24 @@ footer{background:var(--ink);color:#e9dcd9;padding:28px max(5vw,16px);font-size:
     <div class="chips">
       <span class="chip"><b>★ 4.6</b> on Google (100+ reviews)</span>
       <span class="chip">Halal</span>
-      <span class="chip">Pickup &amp; delivery</span>
+      <span class="chip">Dine-in · Take-out · Delivery</span>
     </div>
   </div>
   <div class="stack" aria-label="Photos from Zesty Bite">
-    <div class="ph p1"><img src="platter.jpg" alt="Party tray of wrapped subs with a pile of fries"></div>
-    <div class="ph p2"><img src="store.jpg" alt="Zesty Bite storefront on Wyandotte Street East"></div>
-    <div class="ph p3"><img src="sub.jpg" alt="Close-up of a sub drizzled with sauce"></div>
+    <div class="ph p1"><img src="chopped.jpg" alt="Chopped cheese sub cut in half"></div>
+    <div class="ph p2"><img src="front.jpg" alt="Zesty Bite storefront lit up at night"></div>
+    <div class="ph p3"><img src="burger.jpg" alt="Cheeseburger on a toasted bun"></div>
     <svg class="drizzle" viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true"><path d="M20 120 C80 60 120 180 180 110 S270 40 320 120 S420 210 470 120 S560 60 590 140"/></svg>
     <div class="tag">FRESH<br>DAILY<small>Made to order</small></div>
   </div>
 </div></header>
 
 <div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="deal"><div class="wrap dgrid">
+  <div class="dimg"><img src="chopped.jpg" alt="12-inch chopped cheese sub"></div>
+  <div><p class="dk">Monday &amp; Tuesday special</p><h2>12" Chopped Cheese <span class="dp">$13.99</span></h2><p>Ground beef, grilled onion and melted cheese on a 12-inch sub. Only on Mondays and Tuesdays.</p><a class="btn b-red" href="tel:+15199779384">Call to order</a></div>
+</div></section>
 
 <section class="band" id="menu"><div class="wrap">
   <div class="mhead sec-in">
@@ -204,7 +227,20 @@ footer{background:var(--ink);color:#e9dcd9;padding:28px max(5vw,16px);font-size:
       <div class="fact"><b>Halal</b><span>Listed as halal</span></div>
     </div>
   </div>
-  <div class="ph sec-in"><img src="store.jpg" alt="The Zesty Bite storefront"></div>
+  <div class="ph sec-in"><img src="front.jpg" alt="The Zesty Bite storefront at night"></div>
+</div></section>
+
+<section class="band gal" id="photos"><div class="wrap">
+  <div class="mhead"><div><h2>Fresh off the grill</h2><p>Real food from the Zesty Bite kitchen.</p></div>
+  <div class="gnav"><button class="tab" type="button" id="gprev" aria-label="Previous photos">←</button><button class="tab" type="button" id="gnext" aria-label="Next photos">→</button></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Food photos">
+    <figure><img src="wings.jpg" alt="Saucy wings with ketchup"><figcaption>Saucy wings</figcaption></figure>
+    <figure><img src="burger.jpg" alt="Cheeseburger with lettuce and tomato"><figcaption>Cheeseburger</figcaption></figure>
+    <figure><img src="chopped.jpg" alt="Chopped cheese sub"><figcaption>Chopped cheese sub</figcaption></figure>
+    <figure><img src="crispy.jpg" alt="Crispy fried wings with ranch"><figcaption>Crispy wings &amp; ranch</figcaption></figure>
+    <figure><img src="combo.jpg" alt="Subs and fries with dipping sauces"><figcaption>Subs, fries &amp; sauces</figcaption></figure>
+    <figure><img src="platter.jpg" alt="Party tray of subs and fries"><figcaption>Party tray</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="revs band"><div class="wrap">
@@ -239,8 +275,11 @@ const menu=[
  {c:"Subs",n:"Philly Steak Sub",d:"Shaved steak with grilled onions and melted cheese on a toasted sub roll.",s:'6"',p:9.99},
  {c:"Subs",n:"Chicken Philly Cheesesteak",d:"Grilled chicken, peppers, onions and plenty of melted cheese.",s:'12"',p:15.99},
  {c:"Subs",n:"Chicken Fajita Sub",d:"Grilled onion, green and bell peppers, mushroom, lettuce, sweet corn and mayo.",s:'12"',p:13.50},
- {c:"Subs",n:"Chopped Cheese Sub",d:"Ground beef, grilled onion, cheese, tomatoes, lettuce and mayo.",s:'12"',p:13.50},
+ {c:"Subs",n:"Chopped Cheese Sub",d:"Ground beef, grilled onion, cheese, tomatoes, lettuce and mayo. $13.99 on Mondays and Tuesdays.",s:'12"',p:13.50},
  {c:"Subs",n:"Crispy Chicken Sub",d:"Crispy chicken with cheese, ranch, lettuce, onion and tomatoes.",s:'6"',p:9.50},
+ {c:"Wings & burgers",n:"Saucy Wings",d:"Crispy wings tossed in sauce, served with a dip.",s:"Wings",p:null},
+ {c:"Wings & burgers",n:"Crispy Fried Wings",d:"Golden breaded wings on lettuce with ranch for dipping.",s:"Wings",p:null},
+ {c:"Wings & burgers",n:"Cheeseburger",d:"Beef patty, cheese, lettuce, tomato and onion on a toasted bun.",s:"Burger",p:null},
  {c:"Plates & bowls",n:"Chicken Plate",d:"Grilled chicken over rice with salad, ranch and mayo. Ask for it with hot mayo.",s:"Plate",p:18.50},
  {c:"Plates & bowls",n:"Chicken Bowl",d:"Seasoned chicken, rice and fresh salad in one bowl.",s:"Bowl",p:18.50},
  {c:"Plates & bowls",n:"Caesar Salad",d:"Lettuce, Caesar dressing, parmesan cheese and croutons.",s:"Side",p:null},
@@ -256,9 +295,14 @@ const render=cat=>{
 tabs.innerHTML=cats.map(c=>`<button class="tab" type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
 tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)render(b.dataset.c)});
 render("All");
-const words=["Grilled chicken subs","Philly cheesesteak","Chicken plates","Party trays","Chopped cheese","Halal","Made fresh daily","Walkerville"];
+const words=["Zesty food, happy mood","Grilled chicken subs","Wings","Burgers","Philly cheesesteak","Chicken plates","Party trays","Chopped cheese","Halal","Made fresh daily","Walkerville"];
 const t=document.getElementById("track");
 t.innerHTML=[...words,...words].map(w=>`<span>${esc(w)} ✦</span>`).join("");
+const strip=document.getElementById("strip");
+const step=d=>strip.scrollBy({left:d*(strip.firstElementChild.offsetWidth+18),behavior:"smooth"});
+document.getElementById("gprev").addEventListener("click",()=>step(-1));
+document.getElementById("gnext").addEventListener("click",()=>step(1));
+strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
 const nav=document.getElementById("nav");
 addEventListener("scroll",()=>nav.classList.toggle("sc",scrollY>10),{passive:true});
 }
